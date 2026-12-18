@@ -1,0 +1,106 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Parsa Alert</title>
+<style>
+:root{--bg:#0b1020;--card:#151c36;--card2:#1c2547;--tx:#eef1ff;--mu:#8e97c0;--ac:#ffd166;--up:#4ade80;--dn:#f87171;--br:#263063}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,"IRANSans",Tahoma,system-ui,sans-serif;font-size:15px;padding-bottom:84px;overscroll-behavior:none}
+header{padding:18px 18px 8px;display:flex;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:20px}header h1 span{color:var(--ac)}
+.upd{color:var(--mu);font-size:12px}
+.sec{padding:4px 14px}.sec h2{font-size:13px;color:var(--mu);margin:14px 4px 8px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--br);border-radius:18px;padding:14px;transition:transform .12s}
+.c:active{transform:scale(.97)}
+.c .n{font-size:13px;color:var(--mu)}.c .p{font-size:19px;font-weight:700;margin-top:6px;direction:ltr;text-align:right}
+.c .u{font-size:11px;color:var(--mu);margin-top:2px}.c .bell{float:left;opacity:.6;font-size:15px}
+.flash{animation:fl .8s}@keyframes fl{0%{color:var(--ac)}100%{color:inherit}}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e1430ee;backdrop-filter:blur(10px);border-top:1px solid var(--br)}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:12px 0 14px;font:inherit;font-size:13px}
+nav button b{display:block;font-size:20px;margin-bottom:2px}nav button.on{color:var(--ac)}
+.page{display:none}.page.on{display:block;animation:in .2s}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.al{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--br);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.al .i{flex:1}.al .t{font-weight:600}.al .s{font-size:12px;color:var(--mu);margin-top:3px}
+.al.f{opacity:.55}.tag{font-size:11px;padding:2px 8px;border-radius:9px;background:#2a335f;color:var(--mu)}
+.tag.ok{background:#14532d;color:#bbf7d0}
+.x{background:none;border:0;color:var(--dn);font-size:20px;padding:4px 6px}
+.fab{position:fixed;left:18px;bottom:96px;width:58px;height:58px;border-radius:50%;border:0;background:var(--ac);color:#1b1b1b;font-size:30px;box-shadow:0 8px 24px #0008}
+.empty{text-align:center;color:var(--mu);padding:50px 20px;line-height:2}
+.sh{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}.sh.on{display:flex}
+.sh .b{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px 18px 26px;animation:up .22s}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sh h3{margin:0 0 12px}label{display:block;color:var(--mu);font-size:13px;margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--br);background:var(--card2);color:var(--tx);border-radius:12px;padding:8px 11px;font:inherit;font-size:13px}
+.chip.on{background:var(--ac);color:#1b1b1b;border-color:var(--ac)}
+.seg{display:flex;gap:8px}.seg button{flex:1}
+input{width:100%;background:var(--bg);border:1px solid var(--br);color:var(--tx);border-radius:12px;padding:13px;font:inherit;font-size:17px;direction:ltr;text-align:center}
+.now{font-size:12px;color:var(--mu);margin-top:6px;text-align:center}
+.go{width:100%;margin-top:16px;background:var(--ac);border:0;border-radius:14px;padding:14px;font:inherit;font-weight:700;font-size:16px;color:#1b1b1b}
+.warn{background:#3b2a0b;border:1px solid #7c5a12;color:#fde68a;border-radius:14px;padding:11px 13px;margin:10px 14px;font-size:13px}
+.warn button{background:var(--ac);border:0;border-radius:9px;padding:5px 10px;font:inherit;margin-right:6px}
+.about{color:var(--mu);line-height:2;font-size:14px;padding:10px 18px}
+</style></head><body>
+<header><h1>Parsa <span>Alert</span></h1><div class="upd" id="upd">در حال دریافت…</div></header>
+<div id="perm"></div>
+<div class="page on" id="pg-p"></div>
+<div class="page" id="pg-a"><div class="sec"><h2>هشدارهای من</h2><div id="alist"></div></div></div>
+<div class="page" id="pg-i"><div class="about">
+<b style="color:var(--tx)">Parsa Alert</b> — رایگان و بدون ثبت‌نام.<br>
+• قیمت‌های ایران به تومان است: تتر از نوبیتکس، طلا و سکه از بازار آزاد.<br>
+• روی هر قیمت بزنید تا هشدار بسازید.<br>
+• وقتی اپ بسته است، قیمت‌ها حدوداً هر ۱۵ دقیقه چک می‌شوند و وقتی اپ باز است هر ۳۰ ثانیه.<br>
+• اگر هشدار نمی‌رسد، در تنظیمات گوشی «بهینه‌سازی باتری» را برای این اپ خاموش کنید.<br>
+• هشدارها فقط روی گوشی شما ذخیره می‌شوند.<br>
+<span id="ver"></span></div></div>
+<button class="fab" id="fab">+</button>
+<nav><button class="on" data-p="p"><b>📈</b>قیمت‌ها</button><button data-p="a"><b>🔔</b>هشدارها</button><button data-p="i"><b>ℹ️</b>راهنما</button></nav>
+<div class="sh" id="sh"><div class="b">
+<h3>هشدار جدید</h3>
+<label>دارایی</label><div class="chips" id="syms"></div>
+<label>وقتی قیمت</label><div class="seg"><button class="chip on" data-d="up">بالاتر رفت از ⬆️</button><button class="chip" data-d="dn">پایین‌تر آمد از ⬇️</button></div>
+<label>قیمت هدف <span id="unit"></span></label><input id="px" inputmode="decimal" placeholder="0">
+<div class="now" id="now"></div>
+<button class="go" id="save">ثبت هشدار</button>
+</div></div>
+<script>
+const API="https://alert.aminlore030.workers.dev/pub/prices";
+const A=[
+{s:"USDTIRT",n:"تتر",u:"تومان",g:"ir"},{s:"GERAM18",n:"طلای ۱۸ عیار",u:"تومان / گرم",g:"ir"},
+{s:"EMAMI",n:"سکه امامی",u:"تومان",g:"ir"},{s:"MESGHAL",n:"مثقال طلا",u:"تومان",g:"ir"},
+{s:"XAUUSD",n:"انس طلا",u:"دلار",g:"w"},{s:"XAGUSD",n:"انس نقره",u:"دلار",g:"w"},
+{s:"EURUSD",n:"یورو / دلار",u:"",g:"w"},{s:"GBPUSD",n:"پوند / دلار",u:"",g:"w"},
+{s:"USDJPY",n:"دلار / ین",u:"",g:"w"},{s:"BTC",n:"بیت‌کوین",u:"دلار",g:"c"},{s:"ETH",n:"اتریوم",u:"دلار",g:"c"},{s:"TON",n:"تون‌کوین",u:"دلار",g:"c"}];
+const G={ir:"بازار ایران",w:"جهانی",c:"کریپتو"};
+const N=window.Native||{getAlerts:()=>localStorage.al||"[]",saveAlerts:j=>localStorage.al=j,notify:()=>{},canNotify:()=>true,askNotify:()=>{},checkNow:()=>{},version:()=>"web"};
+const $=q=>document.querySelector(q),meta=s=>A.find(a=>a.s===s);
+let P={},alerts=[],sel="USDTIRT",dir="up";
+try{alerts=JSON.parse(N.getAlerts())||[]}catch(e){}
+try{P=JSON.parse(localStorage.px||"{}")}catch(e){}
+const fa=(v,d)=>v==null?"—":Number(v).toLocaleString("fa-IR",{maximumFractionDigits:d??(v>=1000?0:v>=10?2:5)});
+function renderP(){let h="";for(const g in G){h+='<div class="sec"><h2>'+G[g]+'</h2><div class="grid">'+A.filter(a=>a.g===g).map(a=>{const has=alerts.some(x=>x.sym===a.s&&!x.fired);return'<div class="c" data-s="'+a.s+'"><span class="bell">'+(has?"🔔":"")+'</span><div class="n">'+a.n+'</div><div class="p" id="p-'+a.s+'">'+fa(P[a.s])+'</div><div class="u">'+a.u+'</div></div>'}).join("")+'</div></div>'}$("#pg-p").innerHTML=h}
+function renderA(){if(!alerts.length){$("#alist").innerHTML='<div class="empty">هنوز هشداری نساخته‌اید.<br>روی + یا روی یک قیمت بزنید.</div>';return}
+$("#alist").innerHTML=alerts.slice().reverse().map(a=>{const m=meta(a.sym)||{n:a.sym,u:""};return'<div class="al'+(a.fired?" f":"")+'"><div class="i"><div class="t">'+m.n+' '+(a.dir==="up"?"⬆️ بالای":"⬇️ زیر")+' '+fa(a.price)+'</div><div class="s">'+(a.fired?'<span class="tag ok">رسید ✓ '+fa(a.firedPx)+'</span>':'<span class="tag">فعال</span> الان: '+fa(P[a.sym]))+'</div></div><button class="x" data-del="'+a.id+'">✕</button></div>'}).join("")}
+function save(){N.saveAlerts(JSON.stringify(alerts));renderA();renderP()}
+async function load(){try{const r=await fetch(API+"?s="+A.map(a=>a.s).join(",")+"&_="+Math.floor(Date.now()/30000));const d=await r.json();const old=P;P=d.p||{};localStorage.px=JSON.stringify(P);
+for(const a of A){const e=document.getElementById("p-"+a.s);if(e){const t=fa(P[a.s]);if(e.textContent!==t){e.textContent=t;if(old[a.s]!=null){e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash")}}}}
+$("#upd").textContent="به‌روز: "+new Date(d.t||Date.now()).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"});check();if($("#pg-a").classList.contains("on"))renderA();if($("#sh").classList.contains("on"))nowTxt()}catch(e){$("#upd").textContent="بدون اتصال"}}
+function check(){let ch=false;for(const a of alerts){if(a.fired||P[a.sym]==null)continue;const v=P[a.sym];if(a.dir==="up"?v>=a.price:v<=a.price){a.fired=true;a.firedPx=v;a.firedAt=Date.now();ch=true;const m=meta(a.sym)||{n:a.sym,u:""};N.notify(a.id%100000,"🔔 هشدار "+m.n,m.n+(a.dir==="up"?" به بالای ":" به زیر ")+fa(a.price)+" "+m.u+" رسید. قیمت فعلی: "+fa(v)+" "+m.u)}}if(ch)save()}
+function perm(){$("#perm").innerHTML=N.canNotify()?"":'<div class="warn">برای دریافت هشدار، اجازهٔ نوتیفیکیشن لازم است.<button id="pb">اجازه</button></div>';const b=$("#pb");if(b)b.onclick=()=>{N.askNotify();setTimeout(perm,4000)}}
+function nowTxt(){const m=meta(sel);$("#unit").textContent=m.u?"("+m.u+")":"";$("#now").textContent="قیمت فعلی: "+fa(P[sel])+" "+m.u}
+function openSheet(s){sel=s||sel;$("#syms").innerHTML=A.map(a=>'<button class="chip'+(a.s===sel?" on":"")+'" data-sym="'+a.s+'">'+a.n+'</button>').join("");$("#px").value="";nowTxt();$("#sh").classList.add("on")}
+function tab(p){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on",e.id==="pg-"+p));$("#fab").style.display=p==="i"?"none":"";if(p==="a")renderA()}
+window.back=()=>{if($("#sh").classList.contains("on")){$("#sh").classList.remove("on");return true}if(!$("#pg-p").classList.contains("on")){tab("p");return true}return false};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-p],[data-s],[data-sym],[data-d],[data-del]");
+if(e.target.id==="sh"){$("#sh").classList.remove("on");return}if(!t)return;
+if(t.dataset.p)tab(t.dataset.p);else if(t.dataset.s)openSheet(t.dataset.s);
+else if(t.dataset.sym){sel=t.dataset.sym;document.querySelectorAll("[data-sym]").forEach(b=>b.classList.toggle("on",b===t));nowTxt()}
+else if(t.dataset.d){dir=t.dataset.d;document.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("on",b===t))}
+else if(t.dataset.del){alerts=alerts.filter(a=>String(a.id)!==t.dataset.del);save()}});
+$("#fab").onclick=()=>openSheet();
+$("#px").addEventListener("input",e=>{const raw=e.target.value.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\d.]/g,"");const [i,f]=raw.split(".");e.target.value=(i?Number(i).toLocaleString("en-US"):"")+(f!==undefined?"."+f:"")});
+$("#save").onclick=()=>{const v=Number($("#px").value.replace(/,/g,""));if(!(v>0)){$("#px").focus();return}const m=meta(sel);const cur=P[sel];
+alerts.push({id:Date.now(),sym:sel,name:m.n,unit:m.u,dir,price:v,on:true,fired:false});save();$("#sh").classList.remove("on");tab("a");if(!N.canNotify())N.askNotify();
+if(cur!=null&&(dir==="up"?cur>=v:cur<=v))setTimeout(check,300)};
+$("#ver").textContent="نسخه "+N.version();
+renderP();perm();load();setInterval(load,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){load();perm()}});
+</script></body></html>
