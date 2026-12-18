@@ -51,28 +51,40 @@ input{width:100%;background:var(--bg);border:1px solid var(--br);color:var(--tx)
 .tot{margin:6px 14px 10px;background:linear-gradient(140deg,#2a2f6b,#1c2547);border:1px solid var(--br);border-radius:20px;padding:16px}
 .tot .k{color:var(--mu);font-size:13px}.tot .v{font-size:24px;font-weight:800;margin-top:6px}.tot .w{font-size:13px;color:var(--mu);margin-top:4px;line-height:1.8}
 .set{background:var(--card);border:1px solid var(--br);border-radius:16px;padding:6px 14px 14px;margin:8px 14px}
+.dt{margin:2px 14px 6px;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--br);border-radius:16px;padding:11px 14px}
+.dd{font-weight:700;font-size:15px}.dg{color:var(--mu);font-size:12px;margin-top:3px;direction:ltr;text-align:right}.clk{font-size:22px;font-weight:800;color:var(--ac)}
+.acc{margin-bottom:8px}.ah{display:flex;align-items:center;gap:8px;padding:12px 6px 10px;font-weight:700;font-size:15px;cursor:pointer;user-select:none}
+.ah .as{flex:1;text-align:left;color:var(--mu);font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ah .ar{color:var(--mu);transition:transform .25s;font-size:18px;line-height:1}.acc.op .ar{transform:rotate(180deg)}
+.ab{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}.ab>*{overflow:hidden;min-height:0}.acc.op .ab{grid-template-rows:1fr}
+.ab .set{margin:0 0 6px}
 .about{color:var(--mu);line-height:2;font-size:13.5px;padding:6px 18px}
 </style></head><body>
 <header><h1>Parsa <span>Alert</span></h1><div class="upd" id="upd">در حال دریافت…</div></header>
 <div id="perm"></div>
 <div class="page on" id="pg-p"></div>
-<div class="page" id="pg-a"><div class="sec"><h2>هشدارهای من</h2><div id="alist"></div></div></div>
+<div class="page" id="pg-a"><div class="sec"><div id="alist"></div></div></div>
 <div class="page" id="pg-h"><div id="htot"></div><div class="sec"><h2>دارایی‌های من</h2><div id="hlist"></div></div></div>
-<div class="page" id="pg-s">
- <div class="set">
+<div class="page" id="pg-s"><div class="sec">
+ <div class="acc op"><div class="ah" data-tg="s1"><span>💱 نمایش قیمت</span><span class="as"></span><span class="ar">⌄</span></div><div class="ab"><div class="set">
   <label>واحد پول ایران</label><div class="seg"><button class="chip" data-unit="t">تومان</button><button class="chip" data-unit="r">ریال</button></div>
   <label>نمایش قیمت</label><div class="seg"><button class="chip" data-disp="n">عدد (۲۹۳٬۷۵۵)</button><button class="chip" data-disp="w">حروف (۲۹۳ هزار و …)</button></div>
- </div>
- <div class="about">
+ </div></div></div>
+ <div class="acc op"><div class="ah" data-tg="s2"><span>🔔 هشدار و نوتیفیکیشن</span><span class="as"></span><span class="ar">⌄</span></div><div class="ab"><div class="set">
+  <div class="tg">حالت سریع (چک هر دقیقه)<button class="sw" id="fast"></button></div>
+  <div class="hint" style="text-align:right">در حالت عادی قیمت‌ها حدوداً هر ۱۵ دقیقه چک می‌شوند. در حالت سریع یک اعلان ثابت در نوار اعلان می‌ماند و مصرف باتری کمی بیشتر است.</div>
+  <button class="go go2" id="bat">خاموش کردن بهینه‌سازی باتری</button>
+ </div></div></div>
+ <div class="acc"><div class="ah" data-tg="s3"><span>📖 راهنما</span><span class="as"></span><span class="ar">⌄</span></div><div class="ab"><div class="about">
   • قیمت‌های ایران: تتر از بازار رمزارز، دلار، طلا و سکه از بازار آزاد. جمعه‌ها بازار طلا بسته است و آخرین قیمت پنجشنبه نشان داده می‌شود.<br>
   • روی هر قیمت بزنید تا نمودار ۳۰ روزه، هشدار و افزودن به دارایی را ببینید.<br>
-  • وقتی اپ بسته است، قیمت‌ها حدوداً هر ۱۵ دقیقه چک می‌شوند و وقتی باز است هر ۳۰ ثانیه.<br>
-  • اگر هشدار دیر می‌رسد، در تنظیمات گوشی «بهینه‌سازی باتری» را برای Parsa Alert خاموش کنید (در شیائومی: Autostart را هم روشن کنید).<br>
+  • روی عنوان هر دسته بزنید تا باز یا بسته شود.<br>
+  • نیازی نیست اپ باز باشد؛ فقط اپ را Force stop نکنید. در شیائومی Autostart را روشن کنید.<br>
   • ویجت: صفحهٔ اصلی گوشی را نگه دارید ← ویجت‌ها ← Parsa Alert. برای تازه‌سازی روی ساعت ویجت بزنید.<br>
-  • همهٔ هشدارها و دارایی‌ها فقط روی گوشی خودتان ذخیره می‌شوند.<br>
-  <span id="ver"></span>
- </div>
-</div>
+  • همهٔ هشدارها و دارایی‌ها فقط روی گوشی خودتان ذخیره می‌شوند.
+ </div></div></div>
+ <div class="about" id="ver"></div>
+</div></div>
 <button class="fab" id="fab">+</button>
 <nav><button class="on" data-p="p"><b>📈</b>قیمت‌ها</button><button data-p="a"><b>🔔</b>هشدارها</button><button data-p="h"><b>💰</b>دارایی من</button><button data-p="s"><b>⚙️</b>تنظیمات</button></nav>
 
@@ -98,14 +110,16 @@ input{width:100%;background:var(--bg);border:1px solid var(--br);color:var(--tx)
 <script>
 const API="https://alert.aminlore030.workers.dev/pub/";
 const A=[
-{s:"USDTIRT",n:"تتر",g:"ir",h:"تتر"},{s:"DOLLAR",n:"دلار آزاد",g:"ir",h:"دلار"},{s:"EURO",n:"یورو آزاد",g:"ir",h:"یورو"},
-{s:"GERAM18",n:"طلای ۱۸ عیار",g:"ir",h:"گرم",per:"هر گرم"},{s:"GERAM24",n:"طلای ۲۴ عیار",g:"ir",h:"گرم",per:"هر گرم"},{s:"MESGHAL",n:"مثقال طلا",g:"ir",h:"مثقال"},
-{s:"EMAMI",n:"سکه امامی",g:"ir",h:"عدد"},{s:"BAHAR",n:"سکه بهار آزادی",g:"ir",h:"عدد"},{s:"NIM",n:"نیم‌سکه",g:"ir",h:"عدد"},
-{s:"ROB",n:"ربع‌سکه",g:"ir",h:"عدد"},{s:"GERAMI",n:"سکه گرمی",g:"ir",h:"عدد"},
+{s:"USDTIRT",n:"تتر",g:"ir",k:"fx",h:"تتر"},{s:"DOLLAR",n:"دلار آزاد",g:"ir",k:"fx",h:"دلار"},{s:"EURO",n:"یورو آزاد",g:"ir",k:"fx",h:"یورو"},
+{s:"GERAM18",k:"gold",n:"طلای ۱۸ عیار",g:"ir",h:"گرم",per:"هر گرم"},{s:"GERAM24",k:"gold",n:"طلای ۲۴ عیار",g:"ir",h:"گرم",per:"هر گرم"},{s:"MESGHAL",k:"gold",n:"مثقال طلا",g:"ir",h:"مثقال"},
+{s:"EMAMI",k:"coin",n:"سکه امامی",g:"ir",h:"عدد"},{s:"BAHAR",k:"coin",n:"سکه بهار آزادی",g:"ir",h:"عدد"},{s:"NIM",k:"coin",n:"نیم‌سکه",g:"ir",h:"عدد"},
+{s:"ROB",k:"coin",n:"ربع‌سکه",g:"ir",h:"عدد"},{s:"GERAMI",k:"coin",n:"سکه گرمی",g:"ir",h:"عدد"},
 {s:"XAUUSD",n:"انس طلا",g:"w",u:"$",h:"اونس"},{s:"XAGUSD",n:"انس نقره",g:"w",u:"$",h:"اونس"},
 {s:"EURUSD",n:"یورو / دلار",g:"w",u:""},{s:"GBPUSD",n:"پوند / دلار",g:"w",u:""},{s:"USDJPY",n:"دلار / ین",g:"w",u:""},
 {s:"BTC",n:"بیت‌کوین",g:"c",u:"$",h:"BTC"},{s:"ETH",n:"اتریوم",g:"c",u:"$",h:"ETH"},{s:"TON",n:"تون‌کوین",g:"c",u:"$",h:"TON"}];
-const G={ir:"بازار ایران",w:"جهانی",c:"کریپتو"};
+const N0=k=>(window.Native?window.Native.getPref(k,""):localStorage["u_"+k]);
+const G={fx:"💵 ارز و تتر",gold:"🥇 طلا",coin:"🪙 سکه",w:"🌍 بازار جهانی",c:"₿ کریپتو"};
+const grp=a=>a.k||a.g;let open={};try{open=JSON.parse(N0("open")||"{}")}catch(e){}
 const mem={};
 const N=window.Native||{getAlerts:()=>localStorage.al||"[]",saveAlerts:j=>localStorage.al=j,notify:()=>{},canNotify:()=>true,askNotify:()=>{},checkNow:()=>{},version:()=>"web",
  getPref:(k,d)=>localStorage["u_"+k]??d,setPref:(k,v)=>localStorage["u_"+k]=v,pushPrices:()=>{},evalNow:()=>localStorage.al||"[]"};
@@ -122,12 +136,21 @@ function money(m,v,forceNum){if(v==null)return "—";if(isIr(m)){const x=toU(m,v
 function tmn(v,forceNum){const x=unit==="r"?v*10:v;return (disp==="w"&&!forceNum)?words(x)+" "+uName():fd(x)+" "+uName()}
 function chgHtml(s){const c=C[s];if(c==null)return '<span class="ch z"></span>';return '<span class="ch '+(c>0?"up":c<0?"dn":"z")+'">'+(c>0?"▲":c<0?"▼":"")+fd(Math.abs(c),2)+"٪</span>"}
 function priceText(m){const v=P[m.s];if(v==null)return "—";if(isIr(m)){const x=toU(m,v);return disp==="w"?words(x):fd(x)}return (m.u==="$"?"$":"")+fd(v)}
-function renderP(){let h="";for(const g in G){h+='<div class="sec"><h2>'+G[g]+'</h2><div class="grid">'+A.filter(a=>a.g===g).map(a=>{const has=alerts.some(x=>x.sym===a.s&&(!x.fired||x.repeat));return'<div class="c" data-s="'+a.s+'"><div class="n"><span>'+a.n+'</span><span>'+(has?"🔔":"")+'</span></div><div class="p'+(isIr(a)&&disp==="w"?" w":"")+'" id="p-'+a.s+'">'+priceText(a)+'</div><div class="u"><span>'+(isIr(a)?(a.per?a.per+" · ":"")+uName():"")+'</span>'+chgHtml(a.s)+'</div></div>'}).join("")+'</div></div>'}$("#pg-p").innerHTML=h}
+function isOpen(g){return open[g]!==undefined?open[g]:(g==="fx"||g==="gold"||g==="coin")}
+function summ(g){const a=A.filter(x=>grp(x)===g)[0];return a?a.n+" "+priceText(a):""}
+function renderP(){let h=dateBox();for(const g in G){const o=isOpen(g),items=A.filter(a=>grp(a)===g);h+='<div class="sec acc'+(o?" op":"")+'" data-acc="'+g+'"><div class="ah" data-tg="'+g+'"><span>'+G[g]+'</span><span class="as">'+(o?"":summ(g))+'</span><span class="ar">⌄</span></div><div class="ab"><div class="grid">'+items.map(a=>{const has=alerts.some(x=>x.sym===a.s&&(!x.fired||x.repeat));return'<div class="c" data-s="'+a.s+'"><div class="n"><span>'+a.n+'</span><span>'+(has?"🔔":"")+'</span></div><div class="p'+(isIr(a)&&disp==="w"?" w":"")+'" id="p-'+a.s+'">'+priceText(a)+'</div><div class="u"><span>'+(isIr(a)?(a.per?a.per+" · ":"")+uName():"")+'</span>'+chgHtml(a.s)+'</div></div>'}).join("")+'</div></div></div>'}$("#pg-p").innerHTML=h;tickDate()}
+function dateBox(){return '<div class="dt"><div><div class="dd" id="dd"></div><div class="dg" id="dg"></div></div><div class="clk" id="clk"></div></div>'}
+function tickDate(){const n=new Date();const e=$("#dd");if(!e)return;try{const f=new Intl.DateTimeFormat("fa-IR-u-ca-persian",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).formatToParts(n),g=t=>(f.find(x=>x.type===t)||{}).value||"";e.textContent=g("weekday")+" "+g("day")+" "+g("month")+" "+g("year")}catch(x){e.textContent=n.toLocaleDateString("fa-IR")}
+$("#dg").textContent=n.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});$("#clk").textContent=n.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"})}
+setInterval(tickDate,15000);
 function aText(a){const m=meta(a.sym);if(a.type==="pct")return m.n+" "+(a.dir==="up"?"⬆️ ":a.dir==="dn"?"⬇️ ":"↕️ ")+fd(a.pct,2)+"٪ تغییر";return m.n+" "+(a.dir==="up"?"⬆️ بالای ":"⬇️ زیر ")+money(m,a.price,true)}
-function renderA(){if(!alerts.length){$("#alist").innerHTML='<div class="empty">هنوز هشداری نساخته‌اید.<br>روی + یا روی یک قیمت بزنید.</div>';return}
-$("#alist").innerHTML=alerts.slice().reverse().map(a=>{const m=meta(a.sym),done=a.fired&&!a.repeat;let st=done?'<span class="tag ok">رسید ✓ '+money(m,a.firedPx,true)+'</span>':'<span class="tag">فعال</span>';if(a.repeat)st+=' <span class="tag rp">تکراری</span>';if(a.repeat&&a.fired)st+=' آخرین: '+money(m,a.firedPx,true);
+function aRow(a){const m=meta(a.sym),done=a.fired&&!a.repeat;let st=done?'<span class="tag ok">رسید ✓ '+money(m,a.firedPx,true)+'</span>':'<span class="tag">فعال</span>';if(a.repeat)st+=' <span class="tag rp">تکراری</span>';if(a.repeat&&a.fired)st+=' آخرین: '+money(m,a.firedPx,true);
 if(a.type==="pct")st+='<br>مبنا: '+money(m,a.base,true);st+='<br>الان: '+money(m,P[a.sym],true);
-return'<div class="al'+(done?" f":"")+'"><div class="i"><div class="t">'+aText(a)+'</div><div class="s">'+st+'</div></div><button class="x" data-del="'+a.id+'">✕</button></div>'}).join("")}
+return'<div class="al'+(done?" f":"")+'"><div class="i"><div class="t">'+aText(a)+'</div><div class="s">'+st+'</div></div><button class="x" data-del="'+a.id+'">✕</button></div>'}
+function renderA(){if(!alerts.length){$("#alist").innerHTML='<div class="empty">هنوز هشداری نساخته‌اید.<br>روی + یا روی یک قیمت بزنید.</div>';return}
+const act=alerts.filter(a=>!(a.fired&&!a.repeat)).reverse(),done=alerts.filter(a=>a.fired&&!a.repeat).reverse();
+const box=(g,t,list)=>list.length?'<div class="acc'+(open[g]!==false?" op":"")+'"><div class="ah" data-tg="'+g+'"><span>'+t+' ('+fd(list.length,0)+')</span><span class="as"></span><span class="ar">⌄</span></div><div class="ab"><div>'+list.map(aRow).join("")+(g==="adone"?'<button class="go go2" id="clr">پاک کردن هشدارهای انجام‌شده</button>':'')+'</div></div></div>':'';
+$("#alist").innerHTML=box("aact","🔔 فعال",act)+box("adone","✅ انجام‌شده",done);const c=$("#clr");if(c)c.onclick=()=>{alerts=alerts.filter(a=>!(a.fired&&!a.repeat));saveA()}}
 function hVal(x){const m=meta(x.sym),p=P[x.sym];if(p==null)return null;return isIr(m)?x.q*p:(P.USDTIRT?x.q*p*P.USDTIRT:null)}
 function hCost(x){const m=meta(x.sym);if(!(x.b>0))return null;return isIr(m)?x.q*x.b:(P.USDTIRT?x.q*x.b*P.USDTIRT:null)}
 function renderH(){if(!hold.length){$("#htot").innerHTML="";$("#hlist").innerHTML='<div class="empty">دارایی‌تان را اضافه کنید تا ارزش لحظه‌ای آن را ببینید.<br>مثلاً ۱۲ گرم طلای ۱۸ یا ۲ سکه امامی.</div>';return}
@@ -142,6 +165,7 @@ async function load(){try{const r=await fetch(API+"prices?c=1&s="+A.map(a=>a.s).
 localStorage.px=JSON.stringify(P);localStorage.cg=JSON.stringify(C);N.pushPrices(JSON.stringify(d.p||{}),JSON.stringify(d.c||{}));
 try{const na=JSON.parse(N.evalNow(JSON.stringify(d.p||{})));if(JSON.stringify(na)!==JSON.stringify(alerts)){alerts=na;renderA();renderP()}}catch(e){}
 for(const a of A){const e=document.getElementById("p-"+a.s);if(e){const t=priceText(a);if(e.textContent!==t){e.textContent=t;if(old[a.s]!=null){e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash")}}const ch=e.parentNode.querySelector(".ch");if(ch)ch.outerHTML=chgHtml(a.s)}}
+$$(".acc[data-acc]").forEach(b=>{if(!b.classList.contains("op")){const as=b.querySelector(".as");if(as)as.textContent=summ(b.dataset.acc)}});
 $("#upd").textContent="به‌روز: "+new Date(d.t||Date.now()).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"});
 if($("#pg-a").classList.contains("on"))renderA();if($("#pg-h").classList.contains("on"))renderH();if($("#sh-a").classList.contains("on"))aHint();if($("#sh-h").classList.contains("on"))hHint()}catch(e){$("#upd").textContent="بدون اتصال"}}
 function perm(){$("#perm").innerHTML=N.canNotify()?"":'<div class="warn">برای دریافت هشدار، اجازهٔ نوتیفیکیشن لازم است.<button id="pb">اجازه</button></div>';const b=$("#pb");if(b)b.onclick=()=>{N.askNotify();setTimeout(perm,4000)}}
@@ -174,6 +198,7 @@ function tab(p){$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p=
 function paintSet(){$$("[data-unit]").forEach(b=>b.classList.toggle("on",b.dataset.unit===unit));$$("[data-disp]").forEach(b=>b.classList.toggle("on",b.dataset.disp===disp))}
 window.back=()=>{for(const id of ["#sh-a","#sh-h","#sh-d"])if($(id).classList.contains("on")){$(id).classList.remove("on");return true}if(!$("#pg-p").classList.contains("on")){tab("p");return true}return false};
 document.addEventListener("click",e=>{if(e.target.classList.contains("sh")){e.target.classList.remove("on");return}
+const tg=e.target.closest("[data-tg]");if(tg){const g=tg.dataset.tg,box=tg.parentNode,o=!box.classList.contains("op");box.classList.toggle("op",o);open[g]=o;N.setPref("open",JSON.stringify(open));const as=tg.querySelector(".as");if(as&&G[g])as.textContent=o?"":summ(g);return}
 const t=e.target.closest("[data-p],[data-s],[data-asym],[data-hsym],[data-at],[data-dir],[data-del],[data-hdel],[data-unit],[data-disp],[data-ad],[data-hd]");if(!t)return;const d=t.dataset;
 if(d.p)tab(d.p);else if(d.s)openD(d.s);else if(d.ad)openA(d.ad);else if(d.hd)openH(d.hd);
 else if(d.asym){aSym=d.asym;$$("[data-asym]").forEach(b=>b.classList.toggle("on",b===t));aDirs()}
@@ -185,6 +210,8 @@ else if(d.hdel){hold=hold.filter(x=>String(x.id)!==d.hdel);saveH()}
 else if(d.unit){unit=d.unit;N.setPref("unit",unit);paintSet();renderP()}
 else if(d.disp){disp=d.disp;N.setPref("disp",disp);paintSet();renderP()}});
 $("#fab").onclick=()=>{if($("#pg-h").classList.contains("on"))openH();else openA()};
+let fast=N.getPref("fast","0")==="1";$("#fast").classList.toggle("on",fast);$("#fast").onclick=()=>{fast=!fast;$("#fast").classList.toggle("on",fast);N.setPref("fast",fast?"1":"0");if(fast&&!N.canNotify())N.askNotify()};
+$("#bat").onclick=()=>{if(N.batterySettings)N.batterySettings()};
 $("#a-rep").onclick=()=>{aRep=!aRep;$("#a-rep").classList.toggle("on",aRep)};
 $("#a-v").addEventListener("input",e=>{fmtInput(e);aHint()});$("#h-q").addEventListener("input",e=>{fmtInput(e);hHint()});$("#h-b").addEventListener("input",fmtInput);
 $("#a-save").onclick=()=>{const m=meta(aSym),v=num($("#a-v").value);if(!(v>0)){$("#a-v").focus();return}
@@ -194,6 +221,6 @@ alerts.push(a);saveA();$("#sh-a").classList.remove("on");tab("a");if(!N.canNotif
 try{alerts=JSON.parse(N.evalNow(JSON.stringify(P)));renderA();renderP()}catch(e){}};
 $("#h-save").onclick=()=>{const m=meta(hSym),q=num($("#h-q").value),b=num($("#h-b").value);if(!(q>0)){$("#h-q").focus();return}
 hold.push({id:Date.now(),sym:hSym,q,b:b>0?fromU(m,b):0});saveH();$("#sh-h").classList.remove("on");tab("h")};
-$("#ver").textContent="نسخه "+N.version();
+$("#ver").textContent="Parsa Alert — نسخه "+N.version();
 paintSet();renderP();perm();load();setInterval(load,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){load();perm()}});
 </script></body></html>

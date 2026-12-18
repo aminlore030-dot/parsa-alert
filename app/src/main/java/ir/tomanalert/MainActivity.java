@@ -22,6 +22,7 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         Notifier.ensure(this);
         PriceWorker.schedule(this);
+        try { FastService.apply(this); } catch (Exception e) { }
         web = new WebView(this);
         web.setBackgroundColor(0xFF0B1020);
         WebSettings s = web.getSettings();
@@ -57,10 +58,14 @@ public class MainActivity extends Activity {
             if (Build.VERSION.SDK_INT >= 33) runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1));
         }
         @JavascriptInterface public void checkNow() { new Thread(() -> Checker.run(MainActivity.this)).start(); }
+        @JavascriptInterface public void batterySettings() {
+            try { startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Exception e) { }
+        }
         @JavascriptInterface public String getPref(String k, String d) { return Store.get(MainActivity.this, "u_" + k, d); }
         @JavascriptInterface public void setPref(String k, String v) {
             Store.put(MainActivity.this, "u_" + k, v);
             if ("unit".equals(k)) { Store.put(MainActivity.this, "unit", v); PriceWidget.draw(MainActivity.this); }
+            if ("fast".equals(k)) runOnUiThread(() -> { try { FastService.apply(MainActivity.this); } catch (Exception e) { } });
         }
         @JavascriptInterface public String evalNow(String p) {
             synchronized (Checker.class) {
