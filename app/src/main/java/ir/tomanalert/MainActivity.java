@@ -57,5 +57,22 @@ public class MainActivity extends Activity {
             if (Build.VERSION.SDK_INT >= 33) runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1));
         }
         @JavascriptInterface public void checkNow() { new Thread(() -> Checker.run(MainActivity.this)).start(); }
+        @JavascriptInterface public String getPref(String k, String d) { return Store.get(MainActivity.this, "u_" + k, d); }
+        @JavascriptInterface public void setPref(String k, String v) {
+            Store.put(MainActivity.this, "u_" + k, v);
+            if ("unit".equals(k)) { Store.put(MainActivity.this, "unit", v); PriceWidget.draw(MainActivity.this); }
+        }
+        @JavascriptInterface public String evalNow(String p) {
+            synchronized (Checker.class) {
+                try {
+                    org.json.JSONArray al = new org.json.JSONArray(Store.get(MainActivity.this, "alerts", "[]"));
+                    if (Checker.evaluate(MainActivity.this, al, new org.json.JSONObject(p))) Store.put(MainActivity.this, "alerts", al.toString());
+                    return al.toString();
+                } catch (Exception e) { return Store.get(MainActivity.this, "alerts", "[]"); }
+            }
+        }
+        @JavascriptInterface public void pushPrices(String p, String c) {
+            try { Checker.merge(MainActivity.this, new org.json.JSONObject(p), c == null || c.isEmpty() ? null : new org.json.JSONObject(c)); PriceWidget.draw(MainActivity.this); } catch (Exception e) { }
+        }
     }
 }

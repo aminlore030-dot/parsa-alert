@@ -5,102 +5,195 @@
 :root{--bg:#0b1020;--card:#151c36;--card2:#1c2547;--tx:#eef1ff;--mu:#8e97c0;--ac:#ffd166;--up:#4ade80;--dn:#f87171;--br:#263063}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,"IRANSans",Tahoma,system-ui,sans-serif;font-size:15px;padding-bottom:84px;overscroll-behavior:none}
-header{padding:18px 18px 8px;display:flex;align-items:center;justify-content:space-between}
+header{padding:18px 18px 6px;display:flex;align-items:center;justify-content:space-between}
 header h1{margin:0;font-size:20px}header h1 span{color:var(--ac)}
 .upd{color:var(--mu);font-size:12px}
 .sec{padding:4px 14px}.sec h2{font-size:13px;color:var(--mu);margin:14px 4px 8px;font-weight:600}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.c{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--br);border-radius:18px;padding:14px;transition:transform .12s}
+.c{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--br);border-radius:18px;padding:13px;transition:transform .12s;min-height:96px}
 .c:active{transform:scale(.97)}
-.c .n{font-size:13px;color:var(--mu)}.c .p{font-size:19px;font-weight:700;margin-top:6px;direction:ltr;text-align:right}
-.c .u{font-size:11px;color:var(--mu);margin-top:2px}.c .bell{float:left;opacity:.6;font-size:15px}
+.c .n{font-size:13px;color:var(--mu);display:flex;justify-content:space-between}.c .p{font-size:18px;font-weight:700;margin-top:6px}
+.c .p.w{font-size:13px;line-height:1.7;font-weight:600}
+.c .u{font-size:11px;color:var(--mu);margin-top:3px;display:flex;justify-content:space-between;align-items:center}
+.ch{font-size:12px;font-weight:600;direction:ltr}.ch.up{color:var(--up)}.ch.dn{color:var(--dn)}.ch.z{color:var(--mu)}
 .flash{animation:fl .8s}@keyframes fl{0%{color:var(--ac)}100%{color:inherit}}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e1430ee;backdrop-filter:blur(10px);border-top:1px solid var(--br)}
-nav button{flex:1;background:none;border:0;color:var(--mu);padding:12px 0 14px;font:inherit;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0e1430ee;backdrop-filter:blur(10px);border-top:1px solid var(--br);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mu);padding:11px 0 13px;font:inherit;font-size:12px}
 nav button b{display:block;font-size:20px;margin-bottom:2px}nav button.on{color:var(--ac)}
 .page{display:none}.page.on{display:block;animation:in .2s}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
 .al{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--br);border-radius:16px;padding:12px 14px;margin-bottom:10px}
-.al .i{flex:1}.al .t{font-weight:600}.al .s{font-size:12px;color:var(--mu);margin-top:3px}
+.al .i{flex:1}.al .t{font-weight:600;line-height:1.6}.al .s{font-size:12px;color:var(--mu);margin-top:3px;line-height:1.7}
 .al.f{opacity:.55}.tag{font-size:11px;padding:2px 8px;border-radius:9px;background:#2a335f;color:var(--mu)}
-.tag.ok{background:#14532d;color:#bbf7d0}
+.tag.ok{background:#14532d;color:#bbf7d0}.tag.rp{background:#3b2a0b;color:#fde68a}
 .x{background:none;border:0;color:var(--dn);font-size:20px;padding:4px 6px}
-.fab{position:fixed;left:18px;bottom:96px;width:58px;height:58px;border-radius:50%;border:0;background:var(--ac);color:#1b1b1b;font-size:30px;box-shadow:0 8px 24px #0008}
-.empty{text-align:center;color:var(--mu);padding:50px 20px;line-height:2}
+.fab{position:fixed;left:18px;bottom:96px;width:58px;height:58px;border-radius:50%;border:0;background:var(--ac);color:#1b1b1b;font-size:30px;box-shadow:0 8px 24px #0008;z-index:4}
+.empty{text-align:center;color:var(--mu);padding:46px 20px;line-height:2}
 .sh{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:9}.sh.on{display:flex}
-.sh .b{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px 18px 26px;animation:up .22s}
+.sh .b{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px 18px 26px;animation:up .22s;max-height:92vh;overflow:auto}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
-.sh h3{margin:0 0 12px}label{display:block;color:var(--mu);font-size:13px;margin:12px 0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--br);background:var(--card2);color:var(--tx);border-radius:12px;padding:8px 11px;font:inherit;font-size:13px}
+.sh h3{margin:0 0 10px}label{display:block;color:var(--mu);font-size:13px;margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{border:1px solid var(--br);background:var(--card2);color:var(--tx);border-radius:12px;padding:8px 11px;font:inherit;font-size:13px}
 .chip.on{background:var(--ac);color:#1b1b1b;border-color:var(--ac)}
 .seg{display:flex;gap:8px}.seg button{flex:1}
 input{width:100%;background:var(--bg);border:1px solid var(--br);color:var(--tx);border-radius:12px;padding:13px;font:inherit;font-size:17px;direction:ltr;text-align:center}
-.now{font-size:12px;color:var(--mu);margin-top:6px;text-align:center}
+.hint{font-size:12px;color:var(--mu);margin-top:6px;text-align:center;line-height:1.8}
 .go{width:100%;margin-top:16px;background:var(--ac);border:0;border-radius:14px;padding:14px;font:inherit;font-weight:700;font-size:16px;color:#1b1b1b}
-.warn{background:#3b2a0b;border:1px solid #7c5a12;color:#fde68a;border-radius:14px;padding:11px 13px;margin:10px 14px;font-size:13px}
+.go2{background:var(--card2);color:var(--tx);border:1px solid var(--br)}
+.row2{display:flex;gap:8px}.row2 .go{margin-top:10px;font-size:14px;padding:12px}
+.tg{display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:var(--tx);font-size:14px}
+.sw{width:46px;height:26px;border-radius:13px;background:#2a335f;position:relative;border:0;flex:none}.sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--up)}.sw.on::after{right:23px}
+.warn{background:#3b2a0b;border:1px solid #7c5a12;color:#fde68a;border-radius:14px;padding:11px 13px;margin:8px 14px;font-size:13px;line-height:1.8}
 .warn button{background:var(--ac);border:0;border-radius:9px;padding:5px 10px;font:inherit;margin-right:6px}
-.about{color:var(--mu);line-height:2;font-size:14px;padding:10px 18px}
+.big{font-size:26px;font-weight:800;margin-top:4px}.wd{color:var(--mu);font-size:13px;margin-top:4px;line-height:1.8}
+.chart{margin-top:14px;background:var(--bg);border-radius:14px;padding:10px 8px 4px}
+.chart svg{width:100%;height:120px;display:block}.chart .cap{display:flex;justify-content:space-between;color:var(--mu);font-size:11px;padding:2px 4px}
+.tot{margin:6px 14px 10px;background:linear-gradient(140deg,#2a2f6b,#1c2547);border:1px solid var(--br);border-radius:20px;padding:16px}
+.tot .k{color:var(--mu);font-size:13px}.tot .v{font-size:24px;font-weight:800;margin-top:6px}.tot .w{font-size:13px;color:var(--mu);margin-top:4px;line-height:1.8}
+.set{background:var(--card);border:1px solid var(--br);border-radius:16px;padding:6px 14px 14px;margin:8px 14px}
+.about{color:var(--mu);line-height:2;font-size:13.5px;padding:6px 18px}
 </style></head><body>
 <header><h1>Parsa <span>Alert</span></h1><div class="upd" id="upd">در حال دریافت…</div></header>
 <div id="perm"></div>
 <div class="page on" id="pg-p"></div>
 <div class="page" id="pg-a"><div class="sec"><h2>هشدارهای من</h2><div id="alist"></div></div></div>
-<div class="page" id="pg-i"><div class="about">
-<b style="color:var(--tx)">Parsa Alert</b> — رایگان و بدون ثبت‌نام.<br>
-• قیمت‌های ایران به تومان است: تتر از نوبیتکس، طلا و سکه از بازار آزاد.<br>
-• روی هر قیمت بزنید تا هشدار بسازید.<br>
-• وقتی اپ بسته است، قیمت‌ها حدوداً هر ۱۵ دقیقه چک می‌شوند و وقتی اپ باز است هر ۳۰ ثانیه.<br>
-• اگر هشدار نمی‌رسد، در تنظیمات گوشی «بهینه‌سازی باتری» را برای این اپ خاموش کنید.<br>
-• هشدارها فقط روی گوشی شما ذخیره می‌شوند.<br>
-<span id="ver"></span></div></div>
+<div class="page" id="pg-h"><div id="htot"></div><div class="sec"><h2>دارایی‌های من</h2><div id="hlist"></div></div></div>
+<div class="page" id="pg-s">
+ <div class="set">
+  <label>واحد پول ایران</label><div class="seg"><button class="chip" data-unit="t">تومان</button><button class="chip" data-unit="r">ریال</button></div>
+  <label>نمایش قیمت</label><div class="seg"><button class="chip" data-disp="n">عدد (۲۹۳٬۷۵۵)</button><button class="chip" data-disp="w">حروف (۲۹۳ هزار و …)</button></div>
+ </div>
+ <div class="about">
+  • قیمت‌های ایران: تتر از بازار رمزارز، دلار، طلا و سکه از بازار آزاد. جمعه‌ها بازار طلا بسته است و آخرین قیمت پنجشنبه نشان داده می‌شود.<br>
+  • روی هر قیمت بزنید تا نمودار ۳۰ روزه، هشدار و افزودن به دارایی را ببینید.<br>
+  • وقتی اپ بسته است، قیمت‌ها حدوداً هر ۱۵ دقیقه چک می‌شوند و وقتی باز است هر ۳۰ ثانیه.<br>
+  • اگر هشدار دیر می‌رسد، در تنظیمات گوشی «بهینه‌سازی باتری» را برای Parsa Alert خاموش کنید (در شیائومی: Autostart را هم روشن کنید).<br>
+  • ویجت: صفحهٔ اصلی گوشی را نگه دارید ← ویجت‌ها ← Parsa Alert. برای تازه‌سازی روی ساعت ویجت بزنید.<br>
+  • همهٔ هشدارها و دارایی‌ها فقط روی گوشی خودتان ذخیره می‌شوند.<br>
+  <span id="ver"></span>
+ </div>
+</div>
 <button class="fab" id="fab">+</button>
-<nav><button class="on" data-p="p"><b>📈</b>قیمت‌ها</button><button data-p="a"><b>🔔</b>هشدارها</button><button data-p="i"><b>ℹ️</b>راهنما</button></nav>
-<div class="sh" id="sh"><div class="b">
-<h3>هشدار جدید</h3>
-<label>دارایی</label><div class="chips" id="syms"></div>
-<label>وقتی قیمت</label><div class="seg"><button class="chip on" data-d="up">بالاتر رفت از ⬆️</button><button class="chip" data-d="dn">پایین‌تر آمد از ⬇️</button></div>
-<label>قیمت هدف <span id="unit"></span></label><input id="px" inputmode="decimal" placeholder="0">
-<div class="now" id="now"></div>
-<button class="go" id="save">ثبت هشدار</button>
+<nav><button class="on" data-p="p"><b>📈</b>قیمت‌ها</button><button data-p="a"><b>🔔</b>هشدارها</button><button data-p="h"><b>💰</b>دارایی من</button><button data-p="s"><b>⚙️</b>تنظیمات</button></nav>
+
+<div class="sh" id="sh-d"><div class="b" id="d-body"></div></div>
+<div class="sh" id="sh-a"><div class="b">
+ <h3>هشدار جدید</h3>
+ <label>دارایی</label><div class="chips" id="a-syms"></div>
+ <label>نوع هشدار</label><div class="seg"><button class="chip on" data-at="price">قیمت مشخص</button><button class="chip" data-at="pct">درصد تغییر</button></div>
+ <label id="a-dl">وقتی قیمت</label><div class="seg" id="a-dirs"></div>
+ <label id="a-vl">قیمت هدف</label><input id="a-v" inputmode="decimal" placeholder="0">
+ <div class="hint" id="a-hint"></div>
+ <div class="tg">هر بار تکرار شود<button class="sw" id="a-rep"></button></div>
+ <button class="go" id="a-save">ثبت هشدار</button>
+</div></div>
+<div class="sh" id="sh-h"><div class="b">
+ <h3>افزودن دارایی</h3>
+ <label>دارایی</label><div class="chips" id="h-syms"></div>
+ <label id="h-ql">مقدار</label><input id="h-q" inputmode="decimal" placeholder="0">
+ <label id="h-bl">قیمت خرید هر واحد (اختیاری)</label><input id="h-b" inputmode="decimal" placeholder="اختیاری">
+ <div class="hint" id="h-hint"></div>
+ <button class="go" id="h-save">ذخیره</button>
 </div></div>
 <script>
-const API="https://alert.aminlore030.workers.dev/pub/prices";
+const API="https://alert.aminlore030.workers.dev/pub/";
 const A=[
-{s:"USDTIRT",n:"تتر",u:"تومان",g:"ir"},{s:"GERAM18",n:"طلای ۱۸ عیار",u:"تومان / گرم",g:"ir"},
-{s:"EMAMI",n:"سکه امامی",u:"تومان",g:"ir"},{s:"MESGHAL",n:"مثقال طلا",u:"تومان",g:"ir"},
-{s:"XAUUSD",n:"انس طلا",u:"دلار",g:"w"},{s:"XAGUSD",n:"انس نقره",u:"دلار",g:"w"},
-{s:"EURUSD",n:"یورو / دلار",u:"",g:"w"},{s:"GBPUSD",n:"پوند / دلار",u:"",g:"w"},
-{s:"USDJPY",n:"دلار / ین",u:"",g:"w"},{s:"BTC",n:"بیت‌کوین",u:"دلار",g:"c"},{s:"ETH",n:"اتریوم",u:"دلار",g:"c"},{s:"TON",n:"تون‌کوین",u:"دلار",g:"c"}];
+{s:"USDTIRT",n:"تتر",g:"ir",h:"تتر"},{s:"DOLLAR",n:"دلار آزاد",g:"ir",h:"دلار"},{s:"EURO",n:"یورو آزاد",g:"ir",h:"یورو"},
+{s:"GERAM18",n:"طلای ۱۸ عیار",g:"ir",h:"گرم",per:"هر گرم"},{s:"GERAM24",n:"طلای ۲۴ عیار",g:"ir",h:"گرم",per:"هر گرم"},{s:"MESGHAL",n:"مثقال طلا",g:"ir",h:"مثقال"},
+{s:"EMAMI",n:"سکه امامی",g:"ir",h:"عدد"},{s:"BAHAR",n:"سکه بهار آزادی",g:"ir",h:"عدد"},{s:"NIM",n:"نیم‌سکه",g:"ir",h:"عدد"},
+{s:"ROB",n:"ربع‌سکه",g:"ir",h:"عدد"},{s:"GERAMI",n:"سکه گرمی",g:"ir",h:"عدد"},
+{s:"XAUUSD",n:"انس طلا",g:"w",u:"$",h:"اونس"},{s:"XAGUSD",n:"انس نقره",g:"w",u:"$",h:"اونس"},
+{s:"EURUSD",n:"یورو / دلار",g:"w",u:""},{s:"GBPUSD",n:"پوند / دلار",g:"w",u:""},{s:"USDJPY",n:"دلار / ین",g:"w",u:""},
+{s:"BTC",n:"بیت‌کوین",g:"c",u:"$",h:"BTC"},{s:"ETH",n:"اتریوم",g:"c",u:"$",h:"ETH"},{s:"TON",n:"تون‌کوین",g:"c",u:"$",h:"TON"}];
 const G={ir:"بازار ایران",w:"جهانی",c:"کریپتو"};
-const N=window.Native||{getAlerts:()=>localStorage.al||"[]",saveAlerts:j=>localStorage.al=j,notify:()=>{},canNotify:()=>true,askNotify:()=>{},checkNow:()=>{},version:()=>"web"};
-const $=q=>document.querySelector(q),meta=s=>A.find(a=>a.s===s);
-let P={},alerts=[],sel="USDTIRT",dir="up";
+const mem={};
+const N=window.Native||{getAlerts:()=>localStorage.al||"[]",saveAlerts:j=>localStorage.al=j,notify:()=>{},canNotify:()=>true,askNotify:()=>{},checkNow:()=>{},version:()=>"web",
+ getPref:(k,d)=>localStorage["u_"+k]??d,setPref:(k,v)=>localStorage["u_"+k]=v,pushPrices:()=>{},evalNow:()=>localStorage.al||"[]"};
+const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q),meta=s=>A.find(a=>a.s===s)||{s,n:s,g:"c",u:""};
+let P={},C={},alerts=[],hold=[],unit=N.getPref("unit","t"),disp=N.getPref("disp","n");
 try{alerts=JSON.parse(N.getAlerts())||[]}catch(e){}
-try{P=JSON.parse(localStorage.px||"{}")}catch(e){}
-const fa=(v,d)=>v==null?"—":Number(v).toLocaleString("fa-IR",{maximumFractionDigits:d??(v>=1000?0:v>=10?2:5)});
-function renderP(){let h="";for(const g in G){h+='<div class="sec"><h2>'+G[g]+'</h2><div class="grid">'+A.filter(a=>a.g===g).map(a=>{const has=alerts.some(x=>x.sym===a.s&&!x.fired);return'<div class="c" data-s="'+a.s+'"><span class="bell">'+(has?"🔔":"")+'</span><div class="n">'+a.n+'</div><div class="p" id="p-'+a.s+'">'+fa(P[a.s])+'</div><div class="u">'+a.u+'</div></div>'}).join("")+'</div></div>'}$("#pg-p").innerHTML=h}
+try{hold=JSON.parse(N.getPref("hold","[]"))||[]}catch(e){}
+try{P=JSON.parse(localStorage.px||"{}");C=JSON.parse(localStorage.cg||"{}")}catch(e){}
+const fd=(v,d)=>Number(v).toLocaleString("fa-IR",{maximumFractionDigits:d??(Math.abs(v)>=1000?0:Math.abs(v)>=10?2:4)});
+const isIr=m=>m.g==="ir",uName=()=>unit==="r"?"ریال":"تومان";
+const toU=(m,v)=>isIr(m)&&unit==="r"?v*10:v, fromU=(m,v)=>isIr(m)&&unit==="r"?v/10:v;
+function words(n){n=Math.round(Math.abs(n));if(!n)return "صفر";const parts=[];for(const [d,w] of [[1e12,"هزار میلیارد"],[1e9,"میلیارد"],[1e6,"میلیون"],[1e3,"هزار"],[1,""]]){const q=Math.floor(n/d);if(q){parts.push(fd(q,0)+(w?" "+w:""));n-=q*d}}return parts.join(" و ")}
+function money(m,v,forceNum){if(v==null)return "—";if(isIr(m)){const x=toU(m,v);return (disp==="w"&&!forceNum)?words(x)+" "+uName():fd(x)+" "+uName()}return (m.u==="$"?"$":"")+fd(v)}
+function tmn(v,forceNum){const x=unit==="r"?v*10:v;return (disp==="w"&&!forceNum)?words(x)+" "+uName():fd(x)+" "+uName()}
+function chgHtml(s){const c=C[s];if(c==null)return '<span class="ch z"></span>';return '<span class="ch '+(c>0?"up":c<0?"dn":"z")+'">'+(c>0?"▲":c<0?"▼":"")+fd(Math.abs(c),2)+"٪</span>"}
+function priceText(m){const v=P[m.s];if(v==null)return "—";if(isIr(m)){const x=toU(m,v);return disp==="w"?words(x):fd(x)}return (m.u==="$"?"$":"")+fd(v)}
+function renderP(){let h="";for(const g in G){h+='<div class="sec"><h2>'+G[g]+'</h2><div class="grid">'+A.filter(a=>a.g===g).map(a=>{const has=alerts.some(x=>x.sym===a.s&&(!x.fired||x.repeat));return'<div class="c" data-s="'+a.s+'"><div class="n"><span>'+a.n+'</span><span>'+(has?"🔔":"")+'</span></div><div class="p'+(isIr(a)&&disp==="w"?" w":"")+'" id="p-'+a.s+'">'+priceText(a)+'</div><div class="u"><span>'+(isIr(a)?(a.per?a.per+" · ":"")+uName():"")+'</span>'+chgHtml(a.s)+'</div></div>'}).join("")+'</div></div>'}$("#pg-p").innerHTML=h}
+function aText(a){const m=meta(a.sym);if(a.type==="pct")return m.n+" "+(a.dir==="up"?"⬆️ ":a.dir==="dn"?"⬇️ ":"↕️ ")+fd(a.pct,2)+"٪ تغییر";return m.n+" "+(a.dir==="up"?"⬆️ بالای ":"⬇️ زیر ")+money(m,a.price,true)}
 function renderA(){if(!alerts.length){$("#alist").innerHTML='<div class="empty">هنوز هشداری نساخته‌اید.<br>روی + یا روی یک قیمت بزنید.</div>';return}
-$("#alist").innerHTML=alerts.slice().reverse().map(a=>{const m=meta(a.sym)||{n:a.sym,u:""};return'<div class="al'+(a.fired?" f":"")+'"><div class="i"><div class="t">'+m.n+' '+(a.dir==="up"?"⬆️ بالای":"⬇️ زیر")+' '+fa(a.price)+'</div><div class="s">'+(a.fired?'<span class="tag ok">رسید ✓ '+fa(a.firedPx)+'</span>':'<span class="tag">فعال</span> الان: '+fa(P[a.sym]))+'</div></div><button class="x" data-del="'+a.id+'">✕</button></div>'}).join("")}
-function save(){N.saveAlerts(JSON.stringify(alerts));renderA();renderP()}
-async function load(){try{const r=await fetch(API+"?s="+A.map(a=>a.s).join(",")+"&_="+Math.floor(Date.now()/30000));const d=await r.json();const old=P;P=d.p||{};localStorage.px=JSON.stringify(P);
-for(const a of A){const e=document.getElementById("p-"+a.s);if(e){const t=fa(P[a.s]);if(e.textContent!==t){e.textContent=t;if(old[a.s]!=null){e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash")}}}}
-$("#upd").textContent="به‌روز: "+new Date(d.t||Date.now()).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"});check();if($("#pg-a").classList.contains("on"))renderA();if($("#sh").classList.contains("on"))nowTxt()}catch(e){$("#upd").textContent="بدون اتصال"}}
-function check(){let ch=false;for(const a of alerts){if(a.fired||P[a.sym]==null)continue;const v=P[a.sym];if(a.dir==="up"?v>=a.price:v<=a.price){a.fired=true;a.firedPx=v;a.firedAt=Date.now();ch=true;const m=meta(a.sym)||{n:a.sym,u:""};N.notify(a.id%100000,"🔔 هشدار "+m.n,m.n+(a.dir==="up"?" به بالای ":" به زیر ")+fa(a.price)+" "+m.u+" رسید. قیمت فعلی: "+fa(v)+" "+m.u)}}if(ch)save()}
+$("#alist").innerHTML=alerts.slice().reverse().map(a=>{const m=meta(a.sym),done=a.fired&&!a.repeat;let st=done?'<span class="tag ok">رسید ✓ '+money(m,a.firedPx,true)+'</span>':'<span class="tag">فعال</span>';if(a.repeat)st+=' <span class="tag rp">تکراری</span>';if(a.repeat&&a.fired)st+=' آخرین: '+money(m,a.firedPx,true);
+if(a.type==="pct")st+='<br>مبنا: '+money(m,a.base,true);st+='<br>الان: '+money(m,P[a.sym],true);
+return'<div class="al'+(done?" f":"")+'"><div class="i"><div class="t">'+aText(a)+'</div><div class="s">'+st+'</div></div><button class="x" data-del="'+a.id+'">✕</button></div>'}).join("")}
+function hVal(x){const m=meta(x.sym),p=P[x.sym];if(p==null)return null;return isIr(m)?x.q*p:(P.USDTIRT?x.q*p*P.USDTIRT:null)}
+function hCost(x){const m=meta(x.sym);if(!(x.b>0))return null;return isIr(m)?x.q*x.b:(P.USDTIRT?x.q*x.b*P.USDTIRT:null)}
+function renderH(){if(!hold.length){$("#htot").innerHTML="";$("#hlist").innerHTML='<div class="empty">دارایی‌تان را اضافه کنید تا ارزش لحظه‌ای آن را ببینید.<br>مثلاً ۱۲ گرم طلای ۱۸ یا ۲ سکه امامی.</div>';return}
+let tot=0,cost=0,hasCost=false;const rows=hold.map(x=>{const m=meta(x.sym),v=hVal(x),c=hCost(x);if(v!=null)tot+=v;if(c!=null&&v!=null){cost+=c;hasCost=true}
+const pl=c!=null&&v!=null?v-c:null;return'<div class="al"><div class="i"><div class="t">'+fd(x.q)+" "+m.h+" "+m.n+'</div><div class="s">ارزش: '+(v!=null?tmn(v,true):"—")+(pl!=null?'<br>سود/زیان: <span class="ch '+(pl>=0?"up":"dn")+'">'+(pl>=0?"+":"−")+tmn(Math.abs(pl),true)+" ("+fd(Math.abs(pl/c*100),1)+"٪)</span>":"")+'</div></div><button class="x" data-hdel="'+x.id+'">✕</button></div>'}).join("");
+let t='<div class="tot"><div class="k">ارزش کل دارایی</div><div class="v">'+tmn(tot,true)+'</div><div class="w">'+words(unit==="r"?tot*10:tot)+" "+uName()+'</div>';
+if(hasCost){const pl=tot-cost;t+='<div class="w">سود/زیان کل: <span class="ch '+(pl>=0?"up":"dn")+'">'+(pl>=0?"+":"−")+tmn(Math.abs(pl),true)+'</span></div>'}
+$("#htot").innerHTML=t+"</div>";$("#hlist").innerHTML=rows}
+function saveA(){N.saveAlerts(JSON.stringify(alerts));renderA();renderP()}
+function saveH(){N.setPref("hold",JSON.stringify(hold));renderH()}
+async function load(){try{const r=await fetch(API+"prices?c=1&s="+A.map(a=>a.s).join(",")+"&_="+Math.floor(Date.now()/30000));const d=await r.json();const old=P;P=Object.assign({},P,d.p||{});C=Object.assign({},C,d.c||{});
+localStorage.px=JSON.stringify(P);localStorage.cg=JSON.stringify(C);N.pushPrices(JSON.stringify(d.p||{}),JSON.stringify(d.c||{}));
+try{const na=JSON.parse(N.evalNow(JSON.stringify(d.p||{})));if(JSON.stringify(na)!==JSON.stringify(alerts)){alerts=na;renderA();renderP()}}catch(e){}
+for(const a of A){const e=document.getElementById("p-"+a.s);if(e){const t=priceText(a);if(e.textContent!==t){e.textContent=t;if(old[a.s]!=null){e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash")}}const ch=e.parentNode.querySelector(".ch");if(ch)ch.outerHTML=chgHtml(a.s)}}
+$("#upd").textContent="به‌روز: "+new Date(d.t||Date.now()).toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"});
+if($("#pg-a").classList.contains("on"))renderA();if($("#pg-h").classList.contains("on"))renderH();if($("#sh-a").classList.contains("on"))aHint();if($("#sh-h").classList.contains("on"))hHint()}catch(e){$("#upd").textContent="بدون اتصال"}}
 function perm(){$("#perm").innerHTML=N.canNotify()?"":'<div class="warn">برای دریافت هشدار، اجازهٔ نوتیفیکیشن لازم است.<button id="pb">اجازه</button></div>';const b=$("#pb");if(b)b.onclick=()=>{N.askNotify();setTimeout(perm,4000)}}
-function nowTxt(){const m=meta(sel);$("#unit").textContent=m.u?"("+m.u+")":"";$("#now").textContent="قیمت فعلی: "+fa(P[sel])+" "+m.u}
-function openSheet(s){sel=s||sel;$("#syms").innerHTML=A.map(a=>'<button class="chip'+(a.s===sel?" on":"")+'" data-sym="'+a.s+'">'+a.n+'</button>').join("");$("#px").value="";nowTxt();$("#sh").classList.add("on")}
-function tab(p){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on",e.id==="pg-"+p));$("#fab").style.display=p==="i"?"none":"";if(p==="a")renderA()}
-window.back=()=>{if($("#sh").classList.contains("on")){$("#sh").classList.remove("on");return true}if(!$("#pg-p").classList.contains("on")){tab("p");return true}return false};
-document.addEventListener("click",e=>{const t=e.target.closest("[data-p],[data-s],[data-sym],[data-d],[data-del]");
-if(e.target.id==="sh"){$("#sh").classList.remove("on");return}if(!t)return;
-if(t.dataset.p)tab(t.dataset.p);else if(t.dataset.s)openSheet(t.dataset.s);
-else if(t.dataset.sym){sel=t.dataset.sym;document.querySelectorAll("[data-sym]").forEach(b=>b.classList.toggle("on",b===t));nowTxt()}
-else if(t.dataset.d){dir=t.dataset.d;document.querySelectorAll("[data-d]").forEach(b=>b.classList.toggle("on",b===t))}
-else if(t.dataset.del){alerts=alerts.filter(a=>String(a.id)!==t.dataset.del);save()}});
-$("#fab").onclick=()=>openSheet();
-$("#px").addEventListener("input",e=>{const raw=e.target.value.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\d.]/g,"");const [i,f]=raw.split(".");e.target.value=(i?Number(i).toLocaleString("en-US"):"")+(f!==undefined?"."+f:"")});
-$("#save").onclick=()=>{const v=Number($("#px").value.replace(/,/g,""));if(!(v>0)){$("#px").focus();return}const m=meta(sel);const cur=P[sel];
-alerts.push({id:Date.now(),sym:sel,name:m.n,unit:m.u,dir,price:v,on:true,fired:false});save();$("#sh").classList.remove("on");tab("a");if(!N.canNotify())N.askNotify();
-if(cur!=null&&(dir==="up"?cur>=v:cur<=v))setTimeout(check,300)};
+// ---- detail sheet with 30-day chart
+async function openD(s){const m=meta(s);const b=$("#d-body");
+b.innerHTML='<h3>'+m.n+'</h3><div class="big">'+money(m,P[s],true)+'</div>'+(isIr(m)&&P[s]!=null?'<div class="wd">'+words(toU(m,P[s]))+" "+uName()+'</div>':'')+'<div style="margin-top:6px">'+chgHtml(s)+' <span class="upd">نسبت به روز قبل</span></div><div class="chart" id="d-ch"><div class="hint">در حال بارگذاری نمودار…</div></div><div class="row2"><button class="go" data-ad="'+s+'">🔔 هشدار</button>'+(m.h?'<button class="go go2" data-hd="'+s+'">💰 به دارایی</button>':'')+'</div>';
+$("#sh-d").classList.add("on");
+try{const pts=mem[s]||(mem[s]=(await (await fetch(API+"chart?s="+s)).json()).pts||[]);drawChart(m,pts)}catch(e){$("#d-ch").innerHTML='<div class="hint">نمودار در دسترس نیست</div>'}}
+function drawChart(m,pts){const el=$("#d-ch");if(!el)return;if(pts.length<2){el.innerHTML='<div class="hint">نمودار در دسترس نیست</div>';return}
+const v=pts.map(p=>p[1]),mn=Math.min(...v),mx=Math.max(...v),W=300,H=110,pad=6;const x=i=>pad+i*(W-2*pad)/(v.length-1),y=a=>mx===mn?H/2:pad+(mx-a)*(H-2*pad)/(mx-mn);
+const d=v.map((a,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(a).toFixed(1)).join(" ");const up=v[v.length-1]>=v[0],col=up?"#4ade80":"#f87171";
+el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".35"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs><path d="'+d+" L"+x(v.length-1)+" "+H+" L"+x(0)+" "+H+' Z" fill="url(#gg)"/><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="cap"><span>کمترین: '+money(m,mn,true)+'</span><span>بیشترین: '+money(m,mx,true)+'</span></div><div class="cap"><span>۳۰ روز اخیر</span><span>'+(up?"▲ ":"▼ ")+fd(Math.abs((v[v.length-1]/v[0]-1)*100),1)+'٪</span></div>'}
+// ---- alert sheet
+let aSym="USDTIRT",aType="price",aDir="up",aRep=false;
+function aDirs(){const ds=aType==="pct"?[["up","افزایش ⬆️"],["dn","کاهش ⬇️"],["both","هر دو ↕️"]]:[["up","بالاتر رفت از ⬆️"],["dn","پایین‌تر آمد از ⬇️"]];if(!ds.some(d=>d[0]===aDir))aDir="up";
+$("#a-dirs").innerHTML=ds.map(d=>'<button class="chip'+(d[0]===aDir?" on":"")+'" data-dir="'+d[0]+'">'+d[1]+'</button>').join("");
+$("#a-dl").textContent=aType==="pct"?"وقتی قیمت":"وقتی قیمت";const m=meta(aSym);$("#a-vl").textContent=aType==="pct"?"درصد تغییر (مثلاً ۲)":"قیمت هدف"+(isIr(m)?" ("+uName()+")":m.u==="$"?" (دلار)":"");aHint()}
+function aHint(){const m=meta(aSym),v=num($("#a-v").value);let h="قیمت فعلی: "+money(m,P[aSym],true);if(aType==="price"&&v>0&&isIr(m))h+="<br>"+words(v)+" "+uName();if(aType==="pct"&&v>0&&P[aSym]!=null){const b=P[aSym];h+="<br>"+(aDir!=="dn"?"بالا: "+money(m,b*(1+v/100),true):"")+(aDir==="both"?" — ":"")+(aDir!=="up"?"پایین: "+money(m,b*(1-v/100),true):"")}$("#a-hint").innerHTML=h}
+function openA(s){aSym=s||aSym;$("#a-syms").innerHTML=A.map(a=>'<button class="chip'+(a.s===aSym?" on":"")+'" data-asym="'+a.s+'">'+a.n+'</button>').join("");$("#a-v").value="";aRep=false;$("#a-rep").classList.remove("on");
+$$("[data-at]").forEach(b=>b.classList.toggle("on",b.dataset.at===aType));aDirs();$("#sh-d").classList.remove("on");$("#sh-a").classList.add("on")}
+// ---- holding sheet
+let hSym="GERAM18";
+function hHint(){const m=meta(hSym),q=num($("#h-q").value);$("#h-ql").textContent="مقدار ("+m.h+")";$("#h-bl").textContent="قیمت خرید هر "+m.h+" (اختیاری"+(isIr(m)?"، "+uName():"، دلار")+")";
+let h="قیمت فعلی: "+money(m,P[hSym],true);if(q>0){const v=hVal({sym:hSym,q});if(v!=null)h+="<br>ارزش: "+tmn(v,true)}$("#h-hint").innerHTML=h}
+function openH(s){hSym=s&&meta(s).h?s:hSym;$("#h-syms").innerHTML=A.filter(a=>a.h).map(a=>'<button class="chip'+(a.s===hSym?" on":"")+'" data-hsym="'+a.s+'">'+a.n+'</button>').join("");$("#h-q").value="";$("#h-b").value="";hHint();$("#sh-d").classList.remove("on");$("#sh-h").classList.add("on")}
+// ---- helpers
+function num(s){return Number(String(s||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫]/g,".").replace(/[^\d.]/g,""))}
+function fmtInput(e){const raw=String(e.target.value).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫]/g,".").replace(/[^\d.]/g,"");const [i,f]=raw.split(".");e.target.value=(i?Number(i).toLocaleString("en-US"):"")+(f!==undefined?"."+f:"")}
+function tab(p){$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));$$(".page").forEach(e=>e.classList.toggle("on",e.id==="pg-"+p));$("#fab").style.display=p==="s"?"none":"";if(p==="a")renderA();if(p==="h")renderH()}
+function paintSet(){$$("[data-unit]").forEach(b=>b.classList.toggle("on",b.dataset.unit===unit));$$("[data-disp]").forEach(b=>b.classList.toggle("on",b.dataset.disp===disp))}
+window.back=()=>{for(const id of ["#sh-a","#sh-h","#sh-d"])if($(id).classList.contains("on")){$(id).classList.remove("on");return true}if(!$("#pg-p").classList.contains("on")){tab("p");return true}return false};
+document.addEventListener("click",e=>{if(e.target.classList.contains("sh")){e.target.classList.remove("on");return}
+const t=e.target.closest("[data-p],[data-s],[data-asym],[data-hsym],[data-at],[data-dir],[data-del],[data-hdel],[data-unit],[data-disp],[data-ad],[data-hd]");if(!t)return;const d=t.dataset;
+if(d.p)tab(d.p);else if(d.s)openD(d.s);else if(d.ad)openA(d.ad);else if(d.hd)openH(d.hd);
+else if(d.asym){aSym=d.asym;$$("[data-asym]").forEach(b=>b.classList.toggle("on",b===t));aDirs()}
+else if(d.hsym){hSym=d.hsym;$$("[data-hsym]").forEach(b=>b.classList.toggle("on",b===t));hHint()}
+else if(d.at){aType=d.at;$$("[data-at]").forEach(b=>b.classList.toggle("on",b===t));$("#a-v").value="";aDirs()}
+else if(d.dir){aDir=d.dir;$$("[data-dir]").forEach(b=>b.classList.toggle("on",b===t));aHint()}
+else if(d.del){alerts=alerts.filter(a=>String(a.id)!==d.del);saveA()}
+else if(d.hdel){hold=hold.filter(x=>String(x.id)!==d.hdel);saveH()}
+else if(d.unit){unit=d.unit;N.setPref("unit",unit);paintSet();renderP()}
+else if(d.disp){disp=d.disp;N.setPref("disp",disp);paintSet();renderP()}});
+$("#fab").onclick=()=>{if($("#pg-h").classList.contains("on"))openH();else openA()};
+$("#a-rep").onclick=()=>{aRep=!aRep;$("#a-rep").classList.toggle("on",aRep)};
+$("#a-v").addEventListener("input",e=>{fmtInput(e);aHint()});$("#h-q").addEventListener("input",e=>{fmtInput(e);hHint()});$("#h-b").addEventListener("input",fmtInput);
+$("#a-save").onclick=()=>{const m=meta(aSym),v=num($("#a-v").value);if(!(v>0)){$("#a-v").focus();return}
+const a={id:Date.now(),sym:aSym,name:m.n,unit:m.u==="$"?"دلار":"",ir:isIr(m),type:aType,dir:aDir,repeat:aRep,fired:false,armed:true};
+if(aType==="pct"){if(P[aSym]==null){$("#a-hint").textContent="قیمت فعلی هنوز دریافت نشده؛ کمی صبر کنید.";return}a.pct=v;a.base=P[aSym]}else a.price=fromU(m,v);
+alerts.push(a);saveA();$("#sh-a").classList.remove("on");tab("a");if(!N.canNotify())N.askNotify();
+try{alerts=JSON.parse(N.evalNow(JSON.stringify(P)));renderA();renderP()}catch(e){}};
+$("#h-save").onclick=()=>{const m=meta(hSym),q=num($("#h-q").value),b=num($("#h-b").value);if(!(q>0)){$("#h-q").focus();return}
+hold.push({id:Date.now(),sym:hSym,q,b:b>0?fromU(m,b):0});saveH();$("#sh-h").classList.remove("on");tab("h")};
 $("#ver").textContent="نسخه "+N.version();
-renderP();perm();load();setInterval(load,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){load();perm()}});
+paintSet();renderP();perm();load();setInterval(load,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){load();perm()}});
 </script></body></html>

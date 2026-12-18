@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="12dp" android:background="@drawable/wbg" android:layoutDirection="rtl">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Parsa Alert" android:textColor="#FFD166" android:textStyle="bold" android:textSize="13sp"/>
+        <TextView android:id="@+id/w_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#8E97C0" android:textSize="11sp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="تتر" android:textColor="#EEF1FF" android:textSize="14sp"/>
+        <TextView android:id="@+id/w_p1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#EEF1FF" android:textStyle="bold" android:textSize="15sp"/>
+        <TextView android:id="@+id/w_c1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textSize="11sp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="طلای ۱۸" android:textColor="#EEF1FF" android:textSize="14sp"/>
+        <TextView android:id="@+id/w_p2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#EEF1FF" android:textStyle="bold" android:textSize="15sp"/>
+        <TextView android:id="@+id/w_c2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textSize="11sp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="سکه امامی" android:textColor="#EEF1FF" android:textSize="14sp"/>
+        <TextView android:id="@+id/w_p3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#EEF1FF" android:textStyle="bold" android:textSize="15sp"/>
+        <TextView android:id="@+id/w_c3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:textSize="11sp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/w_unit" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#8E97C0" android:textSize="10sp" android:gravity="center"/>
+</LinearLayout>
